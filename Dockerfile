@@ -4,18 +4,18 @@ WORKDIR /app
 
 # Минимизация слоёв и кэша
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends gcc && \
+    apt-get install -y --no-install-recommends gcc curl && \
     rm -rf /var/lib/apt/lists/*
 
 # Копируем зависимости и устанавливаем
-COPY telegram_bot/requirements.txt .
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Копируем код бота
-COPY telegram_bot/main.py .
+COPY main.py .
 
 # Создаём .env из переменных окружения (не из файла)
 RUN touch .env
 
-# Запуск бота
-CMD ["python", "-u", "main.py"]
+# Запуск бота с keep-alive для Railway
+CMD ["sh", "-c", "python -u main.py & while true; do curl -s https://httpbin.org/get > /dev/null 2>&1 || true; sleep 300; done"]

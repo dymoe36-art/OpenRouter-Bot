@@ -47,10 +47,7 @@ def split_text(text: str, max_length: int = 4000) -> list[str]:
     messages = []
     current_message = ""
 
-    sentences = text.replace("。", "。
-").replace("!", "!
-").replace("?", "?
-").split("\n")
+    sentences = text.replace("。", "。\n").replace("!", "!\n").replace("?", "?\n").split("\n")
 
     for sentence in sentences:
         if len(current_message) + len(sentence) + 1 <= max_length:
